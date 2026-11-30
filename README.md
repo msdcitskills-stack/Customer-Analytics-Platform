@@ -195,6 +195,22 @@ The pipeline requires the following files in `ecommerce/`:
 
 The raw files and generated DuckDB database are intentionally excluded by `.gitignore`. They must be produced locally or otherwise supplied before running the pipeline.
 
+### Create local demo data
+
+If you do not have the original theLook CSV exports, create a synthetic
+200-customer dataset to try the pipeline and dashboard:
+
+```powershell
+python -m scripts.create_demo_data
+python run_pipeline.py
+python -m streamlit run dashboard/app.py
+```
+
+The generated records are clearly marked as demo data and are not the original
+theLook dataset. The generator refuses to overwrite any of the seven CSV files
+if they already exist in the target directory. To use the original dataset,
+place its seven CSV exports in `ecommerce/` and run the pipeline instead.
+
 ### Fixed analysis date
 
 The project uses:

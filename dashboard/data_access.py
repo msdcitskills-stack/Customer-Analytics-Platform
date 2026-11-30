@@ -11,7 +11,10 @@ from scripts.config import DASHBOARD_TABLES
 def load_live_tables(db_path: str) -> dict[str, pd.DataFrame]:
     if not Path(db_path).is_file():
         raise FileNotFoundError(
-            f"Warehouse not found at {db_path}. Run python run_pipeline.py first."
+            f"Warehouse not found at {db_path}. To create a synthetic demo, run "
+            "`python -m scripts.create_demo_data` followed by "
+            "`python run_pipeline.py`. To use the original dataset, place all "
+            "seven required CSV files in ecommerce/ before running the pipeline."
         )
 
     connection = duckdb.connect(db_path, read_only=True)

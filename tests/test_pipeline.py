@@ -9,9 +9,22 @@ import pandas as pd
 
 from run_pipeline import run_pipeline
 from scripts.config import RAW_TABLE_FILES
+from scripts.create_demo_data import create_demo_data
 
 
 class PipelineTests(unittest.TestCase):
+    def test_demo_data_creation_refuses_to_overwrite_csvs(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            data_dir = Path(temp_dir) / "ecommerce"
+            create_demo_data(data_dir)
+
+            self.assertEqual(
+                {path.name for path in data_dir.glob("*.csv")},
+                set(RAW_TABLE_FILES.values()),
+            )
+            with self.assertRaises(FileExistsError):
+                create_demo_data(data_dir)
+
     def _write_csv(self, path: Path, fieldnames: list[str], rows: list[dict]) -> None:
         with path.open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=fieldnames)
